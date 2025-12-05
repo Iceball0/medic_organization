@@ -1,0 +1,29 @@
+<div>Всего: {{len data.data}}</div>
+<table class="table text-center">
+	<thead>
+		<tr>
+            {{#each data.columns}}
+			    <th scope="col">{{this}}</th>
+            {{/each}}
+		</tr>
+	</thead>
+	<tbody>
+		{{#each data.data}}
+			<tr class="align-middle {{#if (eq @root.data.isClickable true)}}clickable-row{{/if}}" 
+                item_id="{{this.id}}" 
+                {{#if (eq @root.data.isClickable true)}}data-href="{{@root.data.link}}{{this.id}}"{{/if}}
+            \>   
+                {{#each (toArray this @root.data.excludeFields)}}
+				    <td>{{this}}</td>
+                {{/each}}
+			</tr>
+		{{/each}}
+        {{#if (isNotEmptyObj data.result)}}
+            <tr class="align-middle"\>   
+                {{#each (toArray data.result @root.data.excludeFields)}}
+                    <td>{{this}}</td>
+                {{/each}}
+            </tr>
+        {{/if}}
+	</tbody>
+</table>

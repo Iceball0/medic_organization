@@ -1,0 +1,11 @@
+<div class="col-md-3">
+	<label class="form-label">{{this.label}}</label>
+	<input 
+        class="form-control"
+        type="{{this.type}}" 
+        name="{{this.name}}" 
+        {{#if (eq this.type "number")}}min="0"{{/if}}
+        {{#if (isNotEmpty this.placeholder)}}placeholder="{{this.placeholder}}" {{/if}}
+        
+    />
+</div>

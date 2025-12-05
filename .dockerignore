@@ -1,0 +1,22 @@
+# Versioning and metadata
+.git
+.gitignore
+.dockerignore
+.github
+
+# Build dependencies
+dist
+node_modules
+
+# Environment (contains sensitive data)
+*.env
+
+# DB
+mysql_data
+mongodb_data
+
+# Misc
+.eslintrc.js
+.prettierrc
+README.md
+LICENSE.txt

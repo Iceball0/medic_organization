@@ -1,0 +1,98 @@
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="loginModalLabel">Войти</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<form id="login-form" action="" novalidate>
+					<div class="mb-3">
+						<label for="login_login" class="col-form-label">Логин:</label>
+						<input type="email" class="form-control" name="login" id="login_login" required />
+						<div class="invalid-feedback">
+							Введите логин
+						</div>
+					</div>
+					<div class="mb-3">
+						<label for="login_password" class="col-form-label">Пароль:</label>
+						<div class="input-group">
+							<input type="password" class="form-control password" step="0.01" min="0.01" name="password" id="login_password" required />
+							<button class="btn btn-outline-secondary togglePassword" type="button">
+								<i class="fa fa-eye"></i>
+							</button>
+							<div class="invalid-feedback">
+								Введите пароль
+							</div>
+						</div>
+					</div>
+					<div class="mb-3">
+						<label for="login_remember" class="form-check-label">Запомнить меня:</label>
+						<input type="checkbox" class="form-check-input" name="remember" id="login_remember" />
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary close" data-bs-dismiss="modal">Закрыть</button>
+				<button type="button" class="btn btn-primary" id="login_btn">Войти</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="signupModalLabel">Регистрация</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<form id="signup-form" action="" novalidate>
+					<div class="mb-3">
+						<label for="signup_username" class="col-form-label">Имя пользователя:</label>
+						<input type="text" class="form-control" name="username" id="signup_username" required />
+						<div class="invalid-feedback">
+							Введите имя пользователя
+						</div>
+					</div>
+					<div class="mb-3">
+						<label for="signup_email" class="col-form-label">Почта:</label>
+						<input type="email" class="form-control" name="email" id="signup_email" required />
+						<div class="invalid-feedback">
+							Введите почту
+						</div>
+					</div>
+					<div class="mb-3">
+						<label for="signup_password" class="col-form-label">Пароль:</label>
+						<div class="input-group">
+							<input type="password" class="form-control password" step="0.01" min="0.01" name="password" id="signup_password" required />
+							<button class="btn btn-outline-secondary togglePassword" type="button">
+								<i class="fa fa-eye"></i>
+							</button>
+							<div class="invalid-feedback">
+								Введите валидный пароль
+							</div>
+						</div>
+					</div>
+					<div class="mb-3">
+						<label for="signup_passwordConfirm" class="col-form-label">Повторите пароль:</label>
+						<div class="input-group">
+							<input type="password" class="form-control password" step="0.01" min="0.01" name="passwordConfirm" id="signup_passwordConfirm" required />
+							<button class="btn btn-outline-secondary togglePassword" type="button">
+								<i class="fa fa-eye"></i>
+							</button>
+							<div class="invalid-feedback">
+								Пароли не совпадают
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary close" data-bs-dismiss="modal">Закрыть</button>
+				<button type="button" class="btn btn-primary" id="signup_btn">Зарегистрироваться</button>
+			</div>
+		</div>
+	</div>
+</div>

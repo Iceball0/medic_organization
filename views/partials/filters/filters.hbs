@@ -1,0 +1,20 @@
+<form 
+    class="filter-form row g-3 align-items-end mb-4"
+    data-url="{{data.url}}" 
+>
+	{{#each data.filters}}
+        {{#if (eq this.type 'hidden')}}
+            <input type="hidden" name="{{this.name}}" value="{{this.value}}" />
+        {{else if (eq this.type 'select')}}
+            {{> filters/select data=this}}
+        {{else}}
+            {{> filters/input data=this}}
+        {{/if}}
+    {{/each}}
+
+	<div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary w-100">Применить</button>
+        <button type="button" class="btn btn-outline-secondary w-100 reset-btn">Сброс</button>
+    </div>
+
+</form>

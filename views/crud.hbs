@@ -1,0 +1,15 @@
+{{#if tabs}}
+    <ul class="nav nav-tabs justify-content-center" id="myTab" role="tablist">
+        {{#each (toArray tabs)}}
+            <li class="nav-item">
+                <a class="nav-link {{#if (eq @root.currentPage (concat 'crud_' this.value))}}active{{/if}}" href="/crud/{{this.value}}">{{this.label}}</a>
+            </li>
+        {{/each}}
+    </ul>
+{{/if}}
+{{#if (or (hasStr user.roles 'operator') (hasStr user.roles 'admin'))}}
+<button type="button" class="btn btn-primary mt-5" data-bs-toggle="modal" data-bs-target="#itemModal" action="add">Добавить</button>
+{{/if}}
+{{{data}}}
+
+{{> crud/modals data=fields url=url}}

@@ -1,0 +1,50 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid"> 
+        <div class="d-flex align-items-center ms-5">
+            {{#if user}}
+                <div class="d-flex justify-content-center align-items-center rounded-circle bg-light border" style="width: 40px; height: 40px;">
+                    <i class="fa fa-user"></i>
+                </div>
+                <span class="ms-2">{{user.username}}</span>
+            {{/if}}
+        </div>
+        <ul class="nav nav-tabs w-75 d-flex justify-content-center">
+            <li class="nav-item">
+                <a class="nav-link {{#if (or (eq currentPage 'home') (eq currentPage 'hospital'))}}active{{/if}}" href="/">Больницы</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{#if (or (eq currentPage 'polyclinics') (eq currentPage 'polyclinic'))}}active{{/if}}" href="/polyclinics">Поликлиники</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{#if (or (eq currentPage 'doctors') (eq currentPage 'doctor'))}}active{{/if}}" href="/doctors">Доктора</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{#if (or (eq currentPage 'labs') (eq currentPage 'lab'))}}active{{/if}}" href="/labs">Лаборатории</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{#if (or (eq currentPage 'service_staffs') (eq currentPage 'service_staff'))}}active{{/if}}" href="/service_staff">Обслуживающий персонал</a>
+            </li>
+            {{#if user}}
+                <li class="nav-item">
+                    <a class="nav-link {{#if (and (hasStr currentPage 'crud_') (neq currentPage 'crud_users'))}}active{{/if}}" href="/crud/hospitals">Административный модуль</a>
+                </li>
+            {{/if}}
+            {{#if (and user (hasStr user.roles 'admin'))}}
+                <li class="nav-item">
+                    <a class="nav-link {{#if (eq currentPage 'crud_users')}}active{{/if}}" href="/crud/users">Пользователи</a>
+                </li>
+            {{/if}}
+            <li class="nav-item">
+                <a class="nav-link {{#if (eq currentPage 'about')}}active{{/if}}" href="/about">Об авторе</a>
+            </li>
+        </ul>
+        <div class="d-flex me-5">
+            {{#if user}}
+                <button type="submit" class="btn btn-danger" id="logout_btn">Выйти</button>
+            {{else}}
+                <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Войти</button>
+                <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#signupModal">Регистрация</button>
+            {{/if}}
+        </div>
+    </div> 
+</nav>

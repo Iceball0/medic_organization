@@ -1,0 +1,7 @@
+{
+  "bracketSameLine": true,
+  "proseWrap": "never",
+  "printWidth": 200,
+  "tabWidth": 4,
+  "useTabs": true
+}

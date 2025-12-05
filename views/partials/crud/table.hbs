@@ -1,0 +1,32 @@
+<table class="table text-center">
+	<thead>
+		<tr>
+			{{#each data.columns}}
+				<th scope="col">{{this}}</th>
+			{{/each}}
+		</tr>
+	</thead>
+	<tbody>
+		{{#each data.data}}
+			<tr class="align-middle" item_id="{{this.id}}" \>
+				{{#each (toArray this @root.data.excludeFields)}}
+					<td>{{this}}</td>
+				{{/each}}
+                {{#if (or (hasStr @root.data.user.roles 'operator') (hasStr @root.data.user.roles 'admin'))}}
+				<td>
+					<button type="button" class="btn btn-lg" data-bs-toggle="modal" data-bs-target="#itemModal" action="edit">
+						<i class="fa fa-pencil-square-o"></i>
+					</button>
+				</td>
+				<td>
+					<button type="button" class="btn btn-lg deleteBtn" data-bs-toggle="modal" data-bs-target="#deleteItemModal">
+						<i class="fa fa-trash-o"></i>
+					</button>
+				</td>
+                {{/if}}
+			</tr>
+		{{/each}}
+	</tbody>
+</table>
+<div id="pagination"></div>
+<script>createPagination({{data.totalPages}})</script>

@@ -1,0 +1,50 @@
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="stylesheet" href="/css/bootstrap/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <link rel="stylesheet" href="/css/style.css">
+
+        <script src="/js/bootstrap/bootstrap.bundle.min.js"></script>
+        <script src="/js/pagination.script.js"></script>
+
+		<title>{{ title }}</title>
+	</head>
+	<body>
+		{{> header }}
+
+        <div id="loader" class="modal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body text-center">
+                        <div class="spinner-border mt-3 text-primary" role="status">
+                            <span class="visually-hidden text-white">Загрузка...</span>
+                        </div>
+                        <p class="text-white">Запрос в обработке...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container min-vh-100">  
+            <div class="container" id="error-container"></div>
+
+            {{{ body }}}
+            
+        </div>
+
+        {{> auth-modals }}
+
+        {{> footer }}
+
+        <script src="/js/jquery/jquery.min.js"></script>
+        <script src="/js/inputmask/inputmask.js"></script>
+        <script src="/js/inputmask/jquery.inputmask.min.js"></script>
+        <script src="/js/inputmask/inputmask.binding.js"></script>
+        <script src="/js/script.js"></script>
+        <script src="/js/auth.script.js"></script>
+        <script src="/js/tables.script.js"></script>
+	</body>
+</html>

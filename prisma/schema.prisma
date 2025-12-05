@@ -1,0 +1,470 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "mysql"
+}
+
+// Пользователи
+
+model User {
+    id       Int    @id @default(autoincrement())
+    username String
+    email    String @unique
+
+    password String
+    u_hash   String?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    roles RolesOnUsers[]
+
+    @@map("users")
+}
+
+model Role {
+    id    Int    @id @default(autoincrement())
+    title String
+    value String @unique
+
+    users RolesOnUsers[]
+
+    @@map("roles")
+}
+
+model RolesOnUsers {
+    user   User @relation(fields: [userId], references: [id], onDelete: Cascade) // One-to-Many
+    userId Int
+    role   Role @relation(fields: [roleId], references: [id], onDelete: Cascade) // One-to-Many
+    roleId Int
+
+    @@id([userId, roleId])
+    @@map("roles_on_users")
+}
+
+// Административная часть
+
+model Hospital {
+    id      Int     @id @default(autoincrement())
+    title   String
+    address String
+    phone   String? @unique
+    email   String? @unique
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    polyclinics  Polyclinic[]
+    buildings    Building[]
+    labContracts LabContract[]
+
+    @@map("hospitals")
+}
+
+model Polyclinic {
+    id      Int     @id @default(autoincrement())
+    title   String
+    address String?
+    phone   String? @unique
+    email   String? @unique
+
+    hospital   Hospital? @relation(fields: [hospitalId], references: [id], onDelete: Cascade) // One-to-Many
+    hospitalId Int?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    cabinets        Cabinet[]
+    labContracts    LabContract[]
+    ambulatoryCards AmbulatoryCard[]
+
+    @@map("polyclinics")
+}
+
+model Building {
+    id      Int     @id @default(autoincrement())
+    title   String
+    address String?
+    floors  Int
+
+    hospital   Hospital @relation(fields: [hospitalId], references: [id], onDelete: Cascade) // One-to-Many
+    hospitalId Int
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    departments Department[]
+
+    @@map("buildings")
+}
+
+model Department {
+    id             Int    @id @default(autoincrement())
+    title          String
+    specialization String
+
+    building   Building @relation(fields: [buildingId], references: [id], onDelete: Cascade) // One-to-Many
+    buildingId Int
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    wards      Ward[]
+    employment Employment[]
+
+    @@map("departments")
+}
+
+model Ward {
+    id            Int @id @default(autoincrement())
+    number        Int
+    bedsAvailable Int
+    capacity      Int
+
+    department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade) // One-to-Many
+    departmentId Int
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    hospitalizations Hospitalization[]
+
+    @@map("wards")
+}
+
+model Cabinet {
+    id             Int    @id @default(autoincrement())
+    number         Int
+    specialization String
+
+    polyclinic   Polyclinic @relation(fields: [polyclinicId], references: [id], onDelete: Cascade) // One-to-Many
+    polyclinicId Int
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    employment       Employment[]
+    ambulatoryVisits AmbulatoryVisit[]
+
+    @@map("cabinets")
+}
+
+// Персонал
+
+enum Sex {
+    male
+    female
+}
+
+enum StaffCategory {
+    doctor
+    service
+}
+
+model Staff {
+    id         Int           @id @default(autoincrement())
+    firstName  String
+    lastName   String
+    patronymic String?
+    birthday   DateTime      @db.Date
+    sex        Sex
+    address    String?
+    phone      String?       @unique
+    email      String?       @unique
+    salary     Float
+    category   StaffCategory
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    doctor       Doctor?
+    serviceStaff ServiceStaff?
+    employment   Employment[]
+
+    @@map("staff")
+}
+
+model Specialty {
+    id                 Int     @id @default(autoincrement())
+    title              String
+    harmCoef           Int     @default(0)
+    additionalVacation Int     @default(0)
+    canOperate         Boolean @default(false)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    doctors Doctor[]
+
+    @@map("specialties")
+}
+
+enum DoctorDegree {
+    candidate
+    doctor
+}
+
+enum DoctorRank {
+    docent
+    professor
+}
+
+model Doctor {
+    staffId Int   @id
+    staff   Staff @relation(fields: [staffId], references: [id], onDelete: Cascade) // One-to-One
+
+    specialty   Specialty @relation(fields: [specialtyId], references: [id], onDelete: Cascade) // One-to-Many
+    specialtyId Int
+
+    degree       DoctorDegree?
+    rank         DoctorRank?
+    vacationDays Int           @default(28)
+
+    updatedAt DateTime @default(now()) @updatedAt
+
+    hospitalizations Hospitalization[]
+    operations       Operation[]
+
+    @@map("doctors")
+}
+
+enum ServiceStaffPosition {
+    nurse
+    orderly
+    cleaner
+}
+
+model ServiceStaff {
+    staffId Int   @id
+    staff   Staff @relation(fields: [staffId], references: [id], onDelete: Cascade) // One-to-One
+
+    position      ServiceStaffPosition
+    qualification String
+
+    updatedAt DateTime @default(now()) @updatedAt
+
+    @@map("service_staff")
+}
+
+model Employment {
+    id             Int       @id @default(autoincrement())
+    position       String
+    employmentDate DateTime  @db.Date
+    dismissalDate  DateTime? @db.Date
+
+    staff   Staff @relation(fields: [staffId], references: [id], onDelete: Cascade) // One-to-Many
+    staffId Int
+
+    department   Department? @relation(fields: [departmentId], references: [id], onDelete: Cascade) // One-to-Many
+    departmentId Int?
+
+    cabinet   Cabinet? @relation(fields: [cabinetId], references: [id], onDelete: Cascade) // One-to-Many
+    cabinetId Int?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    @@map("employment")
+}
+
+// Лаборатории
+
+model Laboratory {
+    id    Int    @id @default(autoincrement())
+    title String
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    profiles  LabProfile[]
+    contracts LabContract[]
+
+    @@map("laboratories")
+}
+
+enum LabProfileType {
+    biochemical
+    physiological
+    chemical
+}
+
+model LabProfile {
+    id Int @id @default(autoincrement())
+
+    laboratory Laboratory @relation(fields: [labId], references: [id], onDelete: Cascade) // One-to-Many
+    labId      Int
+
+    profile_type LabProfileType
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    tests LabTest[]
+
+    @@map("lab_profiles")
+}
+
+model LabContract {
+    id Int @id @default(autoincrement())
+
+    laboratory Laboratory @relation(fields: [labId], references: [id], onDelete: Cascade) // One-to-Many
+    labId      Int
+
+    hospital   Hospital? @relation(fields: [hospitalId], references: [id], onDelete: Cascade) // One-to-Many
+    hospitalId Int?
+
+    polyclinic   Polyclinic? @relation(fields: [polyclinicId], references: [id], onDelete: Cascade) // One-to-Many
+    polyclinicId Int?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    @@map("lab_contracts")
+}
+
+model LabTest {
+    id     Int      @id @default(autoincrement())
+    date   DateTime
+    report String?  @db.LongText
+
+    labProfile   LabProfile @relation(fields: [labProfileId], references: [id], onDelete: Cascade) // One-to-Many
+    labProfileId Int
+
+    patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade) // One-to-Many
+    patientId Int
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    @@map("lab_tests")
+}
+
+// Пациенты
+
+model Patient {
+    id         Int      @id @default(autoincrement())
+    firstName  String
+    lastName   String
+    patronymic String?
+    birthday   DateTime @db.Date
+    sex        Sex
+    address    String?
+    phone      String?  @unique
+    email      String?  @unique
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    hospitalizations Hospitalization[]
+    ambulatoryCards  AmbulatoryCard[]
+    operations       Operation[]
+    ambulatoryVisits AmbulatoryVisit[]
+    labTests         LabTest[]
+
+    @@map("patients")
+}
+
+enum PatientCondition {
+    satisfactory
+    moderate_severity
+    severe
+    extremely_severe
+}
+
+model AmbulatoryCard {
+    id            Int              @id @default(autoincrement())
+    temperature   Float
+    condition     PatientCondition
+    report        String?          @db.LongText
+    admissionDate DateTime
+    dischargeDate DateTime?
+
+    patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade) // One-to-Many
+    patientId Int
+
+    polyclinic   Polyclinic @relation(fields: [polyclinicId], references: [id], onDelete: Cascade) // One-to-Many
+    polyclinicId Int
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    ambulatoryVisits AmbulatoryVisit[]
+
+    @@map("ambulatory_cards")
+}
+
+model AmbulatoryVisit {
+    id           Int      @id @default(autoincrement())
+    date         DateTime
+    report       String?  @db.LongText
+    prescription String?  @db.LongText
+
+    ambulatoryCard   AmbulatoryCard @relation(fields: [ambulatoryCardId], references: [id], onDelete: Cascade) // One-to-Many
+    ambulatoryCardId Int
+
+    patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade) // One-to-Many
+    patientId Int
+
+    cabinet   Cabinet @relation(fields: [cabinetId], references: [id], onDelete: Cascade) // One-to-Many
+    cabinetId Int
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    @@map("ambulatory_visits")
+}
+
+model Hospitalization {
+    id            Int              @id @default(autoincrement())
+    temperature   Float
+    condition     PatientCondition
+    admissionDate DateTime
+    dischargeDate DateTime?
+    report        String?          @db.LongText
+    isDischarged  Boolean          @default(false)
+
+    patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade) // One-to-Many
+    patientId Int
+
+    ward   Ward @relation(fields: [wardId], references: [id], onDelete: Cascade) // One-to-Many
+    wardId Int
+
+    doctor   Doctor @relation(fields: [doctorId], references: [staffId], onDelete: Cascade) // One-to-Many
+    doctorId Int
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    operations Operation[]
+
+    @@map("hospitalizations")
+}
+
+model Operation {
+    id        Int      @id @default(autoincrement())
+    date      DateTime
+    report    String?  @db.LongText
+    isSuccess Boolean?
+
+    hospitalization   Hospitalization @relation(fields: [hospitalizationId], references: [id], onDelete: Cascade) // One-to-Many
+    hospitalizationId Int
+
+    patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade) // One-to-Many
+    patientId Int
+
+    doctor   Doctor @relation(fields: [doctorId], references: [staffId], onDelete: Cascade) // One-to-Many
+    doctorId Int
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @default(now()) @updatedAt
+
+    @@map("operations")
+}

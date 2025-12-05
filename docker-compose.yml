@@ -1,0 +1,43 @@
+services:
+    mysql:
+        image: mysql:latest
+        restart: unless-stopped
+        healthcheck:
+            test: mysqladmin ping -h 127.0.0.1 -u $$MYSQL_USER --password=$$MYSQL_PASSWORD
+            start_period: 5s
+            interval: 5s
+            timeout: 5s
+            retries: 55
+        ports:
+            - "3306:3306"
+        volumes:
+            - ./mysql_data:/var/lib/mysql
+        env_file:
+            - .env
+
+    phpmyadmin:
+        image: phpmyadmin:latest
+        restart: unless-stopped
+        ports:
+            - 8080:80
+        env_file:
+            - .env
+
+    api:
+        build:
+            context: .
+            dockerfile: ./src/Dockerfile
+        ports:
+            - "8000:8000"
+        env_file:
+            - .env
+        depends_on:
+            mysql:
+                condition: service_healthy
+        volumes:
+            - .:/usr/src/app # any change to base folder should be reflected
+            - /usr/src/app/node_modules
+        command: yarn start:dev
+
+volumes:
+    mysql_data:

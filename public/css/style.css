@@ -1,0 +1,15 @@
+.home-text-block {
+	z-index: -1;
+}
+#loader .modal-content {
+	background: rgba(255, 255, 255, 0);
+	border: none;
+	box-shadow: none;
+	z-index: 1060 !important;
+}
+#loader {
+	z-index: 1065 !important;
+}
+.clickable-row {
+	cursor: pointer;
+}

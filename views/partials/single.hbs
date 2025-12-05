@@ -1,0 +1,13 @@
+<div class="d-flex align-items-center justify-content-center mt-5">
+	<div class="text-start border rounded p-4 shadow-sm" style="min-width: 420px;">
+		<h2 class="mb-3">{{data.title}}</h2>
+
+        {{#each (toPair data.columns (toArray data.data data.excludeFields))}}
+            <p class="mb-2">
+                <span class="fw-bold">{{this.column}}:</span>
+                <span class="text-muted">{{this.data}}</span>
+            </p>
+        {{/each}}
+	</div>
+
+</div>
